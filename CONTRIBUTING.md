@@ -1,6 +1,8 @@
 # Contributing to Papilio Files
 
-Use Python 3.11–3.14, libmagic and Docker for the live tests.
+Use Python 3.11–3.14, libmagic and Docker with BuildKit for the live tests.
+The test image uses the checksum-pinned Linux amd64 binary from MinIO’s
+GitHub release. Other architectures need amd64 emulation.
 From the checkout, create an isolated environment and run the same checks as CI.
 
 ~~~bash
