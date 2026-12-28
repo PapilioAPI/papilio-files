@@ -1,42 +1,23 @@
 # Papilio Files guide
 
-[Quality](quality.md) · [Storage](storage.md) · [Documents](documents.md) · [File processing](processing.md) · [Release](release.md) · [Matrix](../CAPABILITIES.md)
+Inspect bytes, enforce file policies, replay a bounded prefix and hash or encrypt data while streaming.
 
-~~~mermaid
-flowchart TD
-    Caller --> Policy[FilePolicy]
-    Policy --> Stream[FileStream]
-    Stream --> Cipher[Optional StreamCipher]
-    Stream --> Storage
-    Cipher --> Storage
-    Storage --> Local
-    Storage --> Memory
-    Storage --> S3
-    Storage --> SFTP
-    Storage --> OpenDAL
-    Caller --> Paths[Trusted paths]
-    Paths --> Metadata
-    Paths --> Convertor
-    Paths --> Archive
-    Paths --> Document
-    Document --> PDF
-    Document --> Office
-    Paths --> Image
-    Paths --> Audio
-    Paths --> Video
-    Paths --> Text
-~~~
+```python
+from papilio_files import PDF, FilePolicy
 
-Each path is independently usable. Engines receive bytes, streams, filesystem paths
-or native clients. The application owns credentials, retention, object names,
-persistence, transactions and access control. A store does not require a registry.
+stream = FilePolicy(accept=(PDF,)).open([b"%PDF-1.6\n"])
+assert stream.mime_type == PDF
+```
 
-## Failures
+## Guides
 
-Import public exceptions from `papilio_files.tools.exceptions`. Catch `FilesExc`
-for library failures or `StorageExc` for storage diagnostics. Typical subclasses
-include `AlreadyExistsExc`, `NotFoundExc`, `PermissionExc` and `CapacityExc`.
-Inspect operation, backend, key, native_code, bucket, request_id and part_number when
-available. Native causes can contain sensitive data. Keep them out of public responses.
-Caller input errors such as negative offsets raise ValueError. Source iterator failures
-propagate. Optional SDK setup and low-level tools can also raise native errors.
+- [File errors](errors.md)
+- [Processing files](processing.md)
+
+## Optional dependencies
+
+- `aio` — `anyio>=4.12,<5` for asynchronous filesystem I/O
+- `crypto` — `papilio-security[secretstream]==0.1.0.dev0`, `PyNaCl>=1.6.2,<2`
+- `7z` — `py7zr>=1,<2`
+- `pdf` — `pypdf[crypto]>=6,<8`
+- `all` — `papilio-files[7z,aio,crypto,pdf]`
