@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "papilio-files"
-version = "0.1.0.dev0"
+version = "0.1.0"
 description = "Stream, inspect, hash, encrypt and archive files"
 requires-python = ">=3.11"
 readme = "README.md"
@@ -14,7 +14,7 @@ dependencies = ["python-magic>=0.4.27,<0.5"]
 
 [project.optional-dependencies]
 aio = ["anyio>=4.12,<5"]
-crypto = ["papilio-security[secretstream]==0.1.0.dev0", "PyNaCl>=1.6.2,<2"]
+crypto = ["papilio-security[secretstream]==0.1.0", "PyNaCl>=1.6.2,<2"]
 7z = ["py7zr>=1,<2"]
 archive = ["papilio-files[7z]", "zstandard>=0.23,<1"]
 pdf = ["pypdf[crypto]>=6,<8"]
@@ -45,3 +45,6 @@ Issues = "https://github.com/PapilioAPI/papilio-files/issues"
 
 [tool.hatch.build.targets.sdist]
 only-include = ["papilio_files", "tests", "docs", "assets", "benchmarks", "scripts", "typings", "CHANGELOG.md", "LICENSE", "README.md", "README.fa.md", "SECURITY.md", "CONTRIBUTING.md", "ARCHITECTURE.md", "pyproject.toml"]
+
+[tool.flow.test]
+extras = ["all"]

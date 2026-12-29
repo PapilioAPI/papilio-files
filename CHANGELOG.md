@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.1.0
 
 - Include ZIP, TAR and stream compression in `papilio_files.archive`. The `archive` extra adds 7z and Zstandard.
 
