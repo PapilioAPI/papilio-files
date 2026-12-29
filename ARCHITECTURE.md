@@ -1,6 +1,6 @@
 # Papilio Files architecture
 
-Inspect bytes, enforce file policies, replay a bounded prefix and hash or encrypt data while streaming.
+Inspect bytes, enforce file policies and hash or encrypt streams. Pack, verify and extract archives with explicit output limits.
 
 ## Usage boundary
 
@@ -10,16 +10,15 @@ Inspect and replay the initial bytes of a stream. File policies restrict media t
 
 The repository builds `papilio_files` from the directory of the same name at the repository root. Start at [the public API](papilio_files/__init__.py).
 
-The package groups its public code under `convertor`, `crypto`, `detection`, `diagnostics.py`, `paths.py`, `streams`, `text`, `tools`, `validation`.
+The package groups its public code under [`archive`](docs/archive.md), `convertor`, `crypto`, `detection`, `diagnostics.py`, `paths.py`, `streams`, `text`, `tools`, `validation`.
 
 ## Family dependencies
 
 ```mermaid
 graph LR
-
     papilio-files -. optional .-> papilio-security
 ```
 
 ## Import migration
 
-This project owns the shared functionality extracted from `papilio-files`. Import it through `papilio_files`. [See usage](docs/README.md).
+Archive operations live in `papilio_files.archive`. ZIP and TAR use the standard library. The `archive` extra adds 7z and Zstandard. [See usage](docs/README.md).

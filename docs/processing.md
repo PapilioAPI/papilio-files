@@ -34,7 +34,7 @@ to await a cumulative byte callback. Callbacks apply backpressure.
 ~~~python
 from papilio_image import conversion as image
 from papilio_av import conversion as media
-from papilio_documents import conversion as document
+from papilio_docs import conversion as document
 from papilio_files.convertor import text
 import papilio_pdf as pdf
 
@@ -47,7 +47,7 @@ def examples():
     text.convert("legacy.txt", "utf8.txt", encoding="utf-16")
 ~~~
 
-Install the separate papilio-image, papilio-av, papilio-documents and papilio-pdf packages for these examples. Images are single-frame and may
+Install the separate papilio-image, papilio-av, papilio-docs and papilio-pdf packages for these examples. Images are single-frame and may
 be fully decoded in memory. EXIF orientation is applied before fitting. PDF extraction
 uses embedded text and does not perform OCR. Codec availability depends on the PyAV build.
 Keep sensitive EXIF and container tags private.
