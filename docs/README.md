@@ -19,7 +19,7 @@ assert stream.mime_type == PDF
 ## Optional dependencies
 
 - `aio` — `anyio>=4.12,<5` for asynchronous filesystem I/O
-- `crypto` — `papilio-security[secretstream]==0.1.0.dev0`, `PyNaCl>=1.6.2,<2`
+- `crypto` — `papilio-security[secretstream]==0.1.0`, `PyNaCl>=1.6.2,<2`
 - `7z` — `py7zr>=1,<2`
 - `archive` — `papilio-files[7z]`, `zstandard>=0.23,<1`
 - `pdf` — `pypdf[crypto]>=6,<8`
